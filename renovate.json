@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Zurich",
+  "enabledManagers": [
+    "buildpacks",
+    "devcontainer",
+    "docker-compose",
+    "dockerfile",
+    "quadlet"
+  ],
+  "dependencyDashboard": true,
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 2,
+  "rebaseWhen": "conflicted",
+  "labels": ["dependencies"],
+  "automerge": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "packageRules": [],
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  }
+}

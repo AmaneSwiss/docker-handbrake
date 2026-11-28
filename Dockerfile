@@ -10,9 +10,9 @@ ARG HANDBRAKE_GIT_URL="https://github.com/HandBrake/HandBrake.git"
 ARG HANDBRAKE_DOCKER_VERSION_TAG=""
 ARG HANDBRAKE_DOCKER_GIT_URL="https://github.com/jlesage/docker-handbrake.git"
 
-##################################################
-# builder: Build HandBrake with NVENC/NVDEC
-##################################################
+#############################################
+# builder: Build HandBrake with NVENC/NVDEC #
+#############################################
 FROM ubuntu:${UBUNTU_VERSION} AS builder
 
 ARG BASEIMAGE_VERSION
@@ -134,9 +134,9 @@ RUN ./configure --prefix=/usr/local \
                 --launch
 RUN make -j$(nproc) --directory=build install
 
-##################################################
-# base: Runtime image — jlesage baseimage-gui
-##################################################
+###############################################
+# base: Runtime image — jlesage baseimage-gui #
+###############################################
 FROM jlesage/baseimage-gui:ubuntu-${UBUNTU_VERSION}-v${BASEIMAGE_VERSION} AS base
 
 ARG BASEIMAGE_VERSION
