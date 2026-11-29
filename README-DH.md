@@ -11,6 +11,8 @@
     - `/config/failed_conversions`
   - `LOGGING_SUCCESSFUL_CONVERSIONS: false`
     - `/config/successful_conversions`
+- [NVDEC surface pool fix for CUDA decoding](https://github.com/AmaneSwiss/docker-handbrake/blob/main/patches/PATCHES.md#50-apply-nvdec-fix.sh), tunable via:
+  - `NVDEC_EXTRA_HW_FRAMES: 48`
 
 ##
 

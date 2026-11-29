@@ -56,6 +56,8 @@ of this fork.
     - `/config/failed_conversions`
   - `LOGGING_SUCCESSFUL_CONVERSIONS: false`
     - `/config/successful_conversions`
+- [NVDEC surface pool fix for CUDA decoding](patches/PATCHES.md#50-apply-nvdec-fix.sh), tunable via:
+  - `NVDEC_EXTRA_HW_FRAMES: 48`
 
 ---
 
@@ -159,6 +161,7 @@ services:
       AUTOMATED_CONVERSION_SOURCE_STABLE_TIME: 5
       NVIDIA_DRIVER_CAPABILITIES: all
       NVIDIA_VISIBLE_DEVICES: all
+      # NVDEC_EXTRA_HW_FRAMES: 48
       SECURE_CONNECTION: 0
       SECURE_CONNECTION_VNC_METHOD: SSL
       SECURE_CONNECTION_CERTS_CHECK_INTERVAL: 60

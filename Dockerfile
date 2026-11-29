@@ -117,8 +117,14 @@ RUN if [ -n "${HANDBRAKE_VERSION_TAG}" ]; then \
       git clone "${HANDBRAKE_GIT_URL}"; \
     fi
 
-# Compile HandBrake with Nvidia NVENC/NVDEC + Intel QSV + AMD VCE
+# Change to the HandBrake source directory
 WORKDIR /build/HandBrake
+
+# Apply patches to the HandBrake source code
+COPY patches/ /tmp/patches/
+RUN for patch in /tmp/patches/*.sh; do sh "${patch}"; done
+
+# Compile HandBrake with Nvidia NVENC/NVDEC + Intel QSV + AMD VCE
 RUN ./scripts/repo-info.sh > version.txt
 RUN ./configure --prefix=/usr/local \
                 --debug=${HANDBRAKE_DEBUG_MODE} \
